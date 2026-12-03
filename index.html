@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDF9F5" />
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       COLOR PALETTE & DESIGN TOKENS
+       Extracted from Entrance Video: Sunlit French Château, Blush Velvet Drapes,
+       Cream Marble, Antique Wax-Seal Gold & Warm Champagne Ivory
+       ========================================================================== */
+    :root {
+      --bg-ivory: #FDF9F5;
+      --bg-blush: #F5EAE4;
+      --bg-card: #FFFDFB;
+      --bg-blush-soft: #EFE0D8;
+
+      --gold: #B68C48;
+      --gold-light: #D4B47B;
+      --gold-pale: #E6D2AE;
+      --gold-deep: #8F6A2E;
+
+      --blush: #C9958B;
+      --blush-deep: #9B6760;
+      --rose-muted: #B6847C;
+      --sage-hint: #848973;
+
+      --ink: #382824;
+      --ink-soft: #66514B;
+      --ink-muted: #8E756D;
+
+      --border-gold: rgba(182, 140, 72, 0.28);
+      --border-blush: rgba(201, 149, 139, 0.28);
+      --shadow-soft: 0 14px 40px -14px rgba(84, 54, 46, 0.12);
+      --shadow-card: 0 10px 30px -12px rgba(84, 54, 46, 0.10);
+
+      --font-script: 'Pinyon Script', cursive;
+      --font-label: 'Cinzel', Georgia, serif;
+      --font-body: 'Cormorant Garamond', Georgia, serif;
+
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.72;
+      color: var(--ink);
+      background-color: var(--bg-ivory);
+      overflow-x: hidden;
+    }
+
+    body.lock {
+      overflow: hidden;
+      height: 100svh;
+      touch-action: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       ENTRANCE OVERLAY (#intro)
+       Light, non-blurred veil over first video frame (wax-sealed envelope)
+       ========================================================================== */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--safe-top) + 1.5rem) calc(var(--safe-right) + 1.5rem) calc(var(--safe-bottom) + 1.5rem) calc(var(--safe-left) + 1.5rem);
+      background: radial-gradient(circle at 50% 54%, rgba(253, 249, 245, 0.08) 0%, rgba(56, 40, 36, 0.24) 100%);
+      transition: opacity 0.75s var(--ease-lux), visibility 0.75s var(--ease-lux);
+    }
+
+    #intro.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-skip {
+      position: absolute;
+      top: calc(var(--safe-top) + 1.15rem);
+      right: calc(var(--safe-right) + 1.15rem);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFFDFB;
+      background: rgba(56, 40, 36, 0.42);
+      border: 1px solid rgba(230, 210, 174, 0.55);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.05rem;
+      cursor: pointer;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .intro-skip:hover {
+      background: rgba(56, 40, 36, 0.62);
+      border-color: #FFFDFB;
+      transform: translateY(-1px);
+    }
+
+    .intro-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.15rem;
+      margin-top: 8svh;
+    }
+
+    .intro-hint {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #FFFDFB;
+      text-shadow: 0 2px 12px rgba(42, 26, 20, 0.62);
+    }
+
+    .tap-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 2.25rem;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: linear-gradient(135deg, #FFFDF9 0%, #F7EDE4 55%, #F2E2D7 100%);
+      border: 1px solid rgba(182, 140, 72, 0.72);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 34px rgba(42, 26, 20, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      animation: tapPulse 2.4s ease-in-out infinite;
+      transition: transform 0.3s var(--ease-lux), box-shadow 0.3s ease;
+    }
+
+    .tap-btn::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 253, 249, 0.68);
+      animation: ringExpand 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .tap-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 40px rgba(42, 26, 20, 0.42);
+    }
+
+    .tap-btn:active {
+      transform: scale(0.98);
+    }
+
+    .tap-seal {
+      color: var(--gold);
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    @keyframes tapPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.96); opacity: 0.8; }
+      75% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       HERO SECTION (#hero)
+       Full-bleed portrait/desktop-safe video framed on chandelier, drapes & sunlit arch
+       ========================================================================== */
+    #hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #EFE5DC;
+      padding: calc(var(--safe-top) + 4.5rem) calc(var(--safe-right) + 1.25rem) calc(var(--safe-bottom) + 4.5rem) calc(var(--safe-left) + 1.25rem);
+    }
+
+    #bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 44%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Soft sunlit-mist readability veil centered in the open arched window space.
+       Preserves the blush drapes, gold tassels & chandelier completely un-darkened. */
+    .hero-readability-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 51%,
+          rgba(253, 249, 245, 0.78) 0%,
+          rgba(253, 249, 245, 0.56) 44%,
+          rgba(253, 249, 245, 0.14) 74%,
+          rgba(253, 249, 245, 0) 100%),
+        linear-gradient(to bottom,
+          rgba(253, 249, 245, 0) 0%,
+          rgba(253, 249, 245, 0) 80%,
+          rgba(253, 249, 245, 0.92) 98%,
+          var(--bg-ivory) 100%);
+      opacity: 0;
+      transition: opacity 1.1s var(--ease-lux);
+    }
+
+    #hero.is-revealed .hero-readability-veil {
+      opacity: 1;
+    }
+
+    #hero-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 2svh;
+    }
+
+    .hero-blessing {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.9rem;
+      text-shadow: 0 1px 14px rgba(255, 253, 250, 0.95);
+    }
+
+    .hero-names {
+      font-family: var(--font-script);
+      font-size: clamp(3.35rem, 12.5vw, 5.4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+      text-shadow: 0 2px 22px rgba(255, 253, 250, 0.96), 0 1px 2px rgba(255, 253, 250, 0.85);
+    }
+
+    .hero-names .amp {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78em;
+      margin: 0 0.14em;
+      vertical-align: 0.04em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.15rem, 3.8vw, 1.38rem);
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 1.15rem;
+      text-shadow: 0 1px 16px rgba(255, 253, 250, 0.95);
+    }
+
+    .hero-ornament {
+      width: 120px;
+      height: 18px;
+      margin: 0 auto 1.15rem;
+      color: var(--gold);
+    }
+
+    .hero-date {
+      font-family: var(--font-label);
+      font-size: clamp(0.8rem, 2.7vw, 0.95rem);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 1.75rem;
+      text-shadow: 0 1px 14px rgba(255, 253, 250, 0.95);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #BA904B 0%, #A37A37 100%);
+      color: #FFFDFB;
+      box-shadow: 0 10px 24px -8px rgba(143, 106, 46, 0.45);
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-lux), box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #C69B54 0%, #AE833E 100%);
+      box-shadow: 0 14px 28px -8px rgba(143, 106, 46, 0.52);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(182, 140, 72, 0.55);
+      background: rgba(255, 253, 251, 0.88);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-lux), border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: #FFFDFB;
+    }
+
+    /* Staggered Blur-to-Sharp Reveal (.rv) */
+    .rv {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(16px);
+      transition:
+        opacity 0.95s var(--ease-lux),
+        filter 0.95s var(--ease-lux),
+        transform 0.95s var(--ease-lux);
+      will-change: opacity, filter, transform;
+    }
+
+    #hero.is-revealed .rv {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    #hero.is-revealed .rv[data-d="1"] { transition-delay: 0.05s; }
+    #hero.is-revealed .rv[data-d="2"] { transition-delay: 0.22s; }
+    #hero.is-revealed .rv[data-d="3"] { transition-delay: 0.40s; }
+    #hero.is-revealed .rv[data-d="4"] { transition-delay: 0.56s; }
+    #hero.is-revealed .rv[data-d="5"] { transition-delay: 0.72s; }
+    #hero.is-revealed .rv[data-d="6"] { transition-delay: 0.92s; }
+
+    #hero.is-instant .rv {
+      transition-duration: 0.35s;
+      transition-delay: 0s !important;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: calc(var(--safe-bottom) + 1.25rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-shadow: 0 1px 10px rgba(255, 253, 250, 0.9);
+    }
+
+    .scroll-cue .arrow {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: var(--gold-deep);
+      animation: floatArrow 2.1s ease-in-out infinite;
+    }
+
+    @keyframes floatArrow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* ==========================================================================
+       SHARED SECTION ARCHITECTURE & SCROLL REVEALS
+       ========================================================================== */
+    .section {
+      position: relative;
+      padding: clamp(4.25rem, 9vw, 6.75rem) calc(var(--safe-right) + 1.25rem) clamp(4.25rem, 9vw, 6.75rem) calc(var(--safe-left) + 1.25rem);
+    }
+
+    .section--ivory {
+      background-color: var(--bg-ivory);
+    }
+
+    .section--blush {
+      background: linear-gradient(180deg, #F6ECE6 0%, #F2E4DC 50%, #F6ECE6 100%);
+      border-top: 1px solid rgba(182, 140, 72, 0.14);
+      border-bottom: 1px solid rgba(182, 140, 72, 0.14);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .container--narrow {
+      max-width: 680px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(2.25rem, 5vw, 3.25rem);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.55rem;
+    }
+
+    .section-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.75rem, 8.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: 1rem auto 0;
+      max-width: 240px;
+      color: var(--gold);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(182, 140, 72, 0.55), transparent);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s var(--ease-lux), transform 0.85s var(--ease-lux);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       WELCOME SECTION
+       ========================================================================== */
+    .welcome-card {
+      position: relative;
+      text-align: center;
+      padding: clamp(2rem, 5vw, 3.25rem) clamp(1.35rem, 4vw, 2.75rem);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .welcome-card::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 149, 139, 0.22);
+      border-radius: calc(var(--radius-lg) - 6px);
+      pointer-events: none;
+    }
+
+    .welcome-text {
+      font-size: clamp(1.15rem, 2.7vw, 1.32rem);
+      color: var(--ink-soft);
+      line-height: 1.85;
+      max-width: 56ch;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       THE COUPLE SECTION (2-col desktop, 1-col mobile, 3:4 portrait frames)
+       ========================================================================== */
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 680px) {
+      .couple-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+    }
+
+    .couple-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.15rem 1.85rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.45s var(--ease-lux), box-shadow 0.45s ease;
+    }
+
+    .couple-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .couple-photo-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      overflow: hidden;
+      border-radius: calc(var(--radius-lg) - 8px);
+      background: var(--bg-blush-soft);
+      border: 1px solid rgba(182, 140, 72, 0.24);
+      margin-bottom: 1.35rem;
+    }
+
+    .couple-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.7s var(--ease-lux);
+    }
+
+    .couple-card:hover .couple-photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .couple-role {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .couple-name {
+      font-family: var(--font-script);
+      font-size: 2.55rem;
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .couple-bio {
+      font-size: 1.06rem;
+      color: var(--ink-soft);
+      line-height: 1.72;
+      padding: 0 0.5rem;
+    }
+
+    /* ==========================================================================
+       LIVE COUNTDOWN SECTION
+       ========================================================================== */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 560px) {
+      .countdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    .cd-box {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 0.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cd-box::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(201, 149, 139, 0.2);
+      border-radius: calc(var(--radius-md) - 4px);
+      pointer-events: none;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: clamp(2rem, 6vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      display: block;
+      margin-top: 0.45rem;
+      font-family: var(--font-label);
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .cd-celebration {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .cd-celebration-title {
+      font-family: var(--font-script);
+      font-size: 2.6rem;
+      color: var(--gold-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    /* ==========================================================================
+       THE CELEBRATIONS (Animated Vertical Timeline)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0.5rem 0 0.5rem 2.15rem;
+    }
+
+    .tl-track {
+      position: absolute;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      left: 0.62rem;
+      width: 2px;
+      background: rgba(182, 140, 72, 0.22);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .tl-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 50%, var(--blush-deep) 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 1.85rem;
+    }
+
+    .tl-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -2.01rem;
+      top: 1.55rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 4px var(--bg-blush);
+      transition: background 0.4s ease, transform 0.4s var(--ease-lux);
+    }
+
+    .tl-item.in-view .tl-dot {
+      background: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.4rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.9rem;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.45rem;
+    }
+
+    .event-title {
+      font-family: var(--font-script);
+      font-size: 2.35rem;
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .event-venue {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .event-dress {
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 1.03rem;
+    }
+
+    .event-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      border-bottom: 1px solid rgba(155, 103, 96, 0.38);
+      padding-bottom: 2px;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .event-map-link:hover {
+      color: var(--gold-deep);
+      border-color: var(--gold);
+    }
+
+    @media (min-width: 740px) {
+      .timeline {
+        padding-left: 0;
+      }
+
+      .tl-track {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .tl-item {
+        width: calc(50% - 2.1rem);
+      }
+
+      .tl-item:nth-child(odd) {
+        margin-left: 0;
+        text-align: right;
+      }
+
+      .tl-item:nth-child(odd) .event-meta {
+        justify-content: flex-end;
+      }
+
+      .tl-item:nth-child(even) {
+        margin-left: calc(50% + 2.1rem);
+        text-align: left;
+      }
+
+      .tl-item:nth-child(odd) .tl-dot {
+        left: auto;
+        right: -2.53rem;
+      }
+
+      .tl-item:nth-child(even) .tl-dot {
+        left: -2.53rem;
+      }
+    }
+
+    /* ==========================================================================
+       VENUE SECTION
+       ========================================================================== */
+    .venue-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4.5vw, 3rem);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .venue-card {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2.5rem;
+      }
+    }
+
+    .venue-map-art {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(182, 140, 72, 0.3);
+      background: #FAF3EC;
+    }
+
+    .venue-info {
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .venue-info {
+        text-align: left;
+      }
+    }
+
+    .venue-name {
+      font-family: var(--font-script);
+      font-size: clamp(2.25rem, 6vw, 3rem);
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .venue-address {
+      font-size: 1.12rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .venue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 720px) {
+      .venue-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    /* ==========================================================================
+       GALLERY & LIGHTBOX
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 680px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      padding: 0.45rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.38s var(--ease-lux), box-shadow 0.38s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: calc(var(--radius-md) - 5px);
+      background: var(--bg-blush-soft);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-lux);
+    }
+
+    .gallery-item:hover .gallery-thumb img {
+      transform: scale(1.06);
+    }
+
+    /* Full-Screen Interactive Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(34, 23, 20, 0.94);
+      padding: calc(var(--safe-top) + 3.5rem) calc(var(--safe-right) + 1rem) calc(var(--safe-bottom) + 2.5rem) calc(var(--safe-left) + 1rem);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lb-topbar {
+      position: absolute;
+      top: calc(var(--safe-top) + 1rem);
+      left: calc(var(--safe-left) + 1.25rem);
+      right: calc(var(--safe-right) + 1.25rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .lb-counter {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-pale);
+    }
+
+    .lb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 210, 174, 0.45);
+      background: rgba(56, 40, 36, 0.55);
+      color: #FFFDFB;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(182, 140, 72, 0.55);
+      border-color: var(--gold-pale);
+    }
+
+    .lb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 920px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .lb-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-height: 100%;
+      max-width: 100%;
+      margin: 0 3.25rem;
+    }
+
+    .lb-img {
+      max-width: 100%;
+      max-height: 74svh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(230, 210, 174, 0.32);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lb-caption {
+      margin-top: 0.85rem;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #F4E9E2;
+      text-align: center;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .lb-prev { left: 0.25rem; }
+    .lb-next { right: 0.25rem; }
+
+    @media (max-width: 560px) {
+      .lb-figure {
+        margin: 0;
+      }
+      .lb-nav {
+        top: auto;
+        bottom: -0.25rem;
+        transform: none;
+      }
+      .lb-prev { left: 26%; }
+      .lb-next { right: 26%; }
+    }
+
+    /* ==========================================================================
+       DRESS CODE SECTION
+       ========================================================================== */
+    .dress-card {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 3rem) clamp(1.35rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow-card);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .dress-text {
+      font-size: clamp(1.12rem, 2.6vw, 1.28rem);
+      color: var(--ink-soft);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #FFFDFB;
+      box-shadow: 0 0 0 1px rgba(182, 140, 72, 0.42);
+    }
+
+    /* ==========================================================================
+       RSVP & INTERACTIVE WISH SECTION
+       ========================================================================== */
+    .rsvp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.85rem, 5vw, 3rem);
+      box-shadow: var(--shadow-soft);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 1.08rem;
+      color: var(--ink);
+      background: #FCF8F4;
+      border: 1px solid rgba(182, 140, 72, 0.34);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #FFFDFB;
+      box-shadow: 0 0 0 3px rgba(182, 140, 72, 0.14);
+    }
+
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .rsvp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .rsvp-actions > button {
+      flex: 1 1 200px;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      min-height: 1.5em;
+      font-style: italic;
+      font-size: 1.04rem;
+      text-align: center;
+      color: var(--gold-deep);
+    }
+
+    .form-status.is-error {
+      color: #9A3F3A;
+    }
+
+    /* Floating Wish Particles (Blush Rose Petals & Champagne Gold Sparkles) */
+    #wish-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .wish-particle {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: wishFloat var(--dur, 4.5s) cubic-bezier(0.2, 0.65, 0.35, 1) forwards;
+    }
+
+    @keyframes wishFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
+      }
+      14% {
+        opacity: 0.92;
+      }
+      78% {
+        opacity: 0.78;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift, 40px), -108svh, 0) rotate(var(--rot, 240deg)) scale(1.1);
+      }
+    }
+
+    /* ==========================================================================
+       CLOSING FOOTER
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: clamp(4rem, 8vw, 5.75rem) calc(var(--safe-right) + 1.5rem) calc(var(--safe-bottom) + 3.5rem) calc(var(--safe-left) + 1.5rem);
+      background: linear-gradient(180deg, #F4E8E1 0%, #ECDAD0 100%);
+      border-top: 1px solid rgba(182, 140, 72, 0.25);
+    }
+
+    .footer-together {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-names {
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 10vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .footer-date {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-message {
+      max-width: 52ch;
+      margin: 1.5rem auto 1.25rem;
+      font-style: italic;
+      font-size: 1.14rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-families {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       REDUCED MOTION SUPPORT
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .tap-btn, .tap-btn::before, .scroll-cue .arrow { animation: none !important; }
+      .rv, .reveal {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .tl-fill { transform: scaleY(1) !important; }
+    }
+  </style>
+</head>
+<body class="lock">
+
+  <!-- Entrance Overlay -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Open wedding invitation">
+    <button type="button" class="intro-skip" id="btn-skip">Skip Animation</button>
+    <div class="intro-center">
+      <p class="intro-hint" id="intro-hint">You Are Cordially Invited</p>
+      <button type="button" class="tap-btn" id="btn-open">
+        <span class="tap-seal" aria-hidden="true">✦</span>
+        <span>Tap to Open</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header id="hero">
+    <video id="bg-video" playsinline muted preload="auto" aria-hidden="true">
+      <source src="https://www.image2url.com/r2/default/videos/1796315849576-fa8557f2-17a9-4ffc-9feb-da48d1038ae0.mp4#t=0.1" type="video/mp4" />
+    </video>
+    <div class="hero-readability-veil" aria-hidden="true"></div>
+
+    <div id="hero-content">
+      <p class="hero-blessing rv" data-d="1" id="hero-blessing"></p>
+      <h1 class="hero-names rv" data-d="2" id="hero-names"></h1>
+      <p class="hero-subtitle rv" data-d="3" id="hero-subtitle"></p>
+      <svg class="hero-ornament rv" data-d="3" viewBox="0 0 140 20" fill="none" aria-hidden="true">
+        <line x1="0" y1="10" x2="50" y2="10" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65" />
+        <path d="M58 10C62 4 66 4 70 10C74 4 78 4 82 10C78 16 74 16 70 10C66 16 62 16 58 10Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.16" />
+        <circle cx="70" cy="10" r="2.2" fill="currentColor" />
+        <line x1="90" y1="10" x2="140" y2="10" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65" />
+      </svg>
+      <p class="hero-date rv" data-d="4" id="hero-date"></p>
+      <div class="rv" data-d="5">
+        <button type="button" class="btn-primary" id="btn-hero-ics">
+          <span aria-hidden="true">✦</span> Save the Date
+        </button>
+      </div>
+    </div>
+
+    <a href="#welcome" class="scroll-cue rv" data-d="6" aria-label="Scroll to invitation details">
+      <span>Scroll</span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 1. Welcome -->
+    <section id="welcome" class="section section--ivory">
+      <div class="container container--narrow">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">A Celebration of Love</p>
+          <h2 class="section-title">Welcome</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+        <div class="welcome-card reveal">
+          <p class="welcome-text" id="welcome-message"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Couple -->
+    <section id="couple" class="section section--blush">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Two Hearts, One Story</p>
+          <h2 class="section-title">The Couple</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+        <div class="couple-grid" id="couple-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Live Countdown -->
+    <section id="countdown" class="section section--ivory">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Until We Say I Do</p>
+          <h2 class="section-title">Counting the Moments</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+        <div id="countdown-wrap" class="reveal" aria-live="polite">
+          <div class="countdown-grid">
+            <div class="cd-box">
+              <span class="cd-num" id="cd-days">00</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-mins">00</span>
+              <span class="cd-label">Min</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-secs">00</span>
+              <span class="cd-label">Sec</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The Celebrations -->
+    <section id="celebrations" class="section section--blush">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Order of Festivities</p>
+          <h2 class="section-title">The Celebrations</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="tl-track" aria-hidden="true">
+            <div class="tl-fill" id="tl-fill"></div>
+          </div>
+          <div id="events-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Venue -->
+    <section id="venue" class="section section--ivory">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Where We Gather</p>
+          <h2 class="section-title">The Venue</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+        <div class="venue-card reveal">
+          <!-- Custom Inline SVG Map & Château Pin Illustration in Video Palette -->
+          <div class="venue-map-art" aria-hidden="true">
+            <svg viewBox="0 0 400 300" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="300" fill="#FBF5EF" />
+              <!-- Subtle map roads & garden pathways -->
+              <path d="M-10 72 C75 68, 128 110, 204 114 C278 118, 336 74, 412 84" stroke="#E8D7C8" stroke-width="14" stroke-linecap="round" />
+              <path d="M-10 222 C96 206, 152 178, 224 186 C294 194, 344 236, 412 224" stroke="#EEDFD5" stroke-width="11" stroke-linecap="round" />
+              <path d="M116 -10 C122 86, 156 144, 144 310" stroke="#E8D7C8" stroke-width="10" />
+              <path d="M276 -10 C268 102, 240 162, 256 310" stroke="#EEDFD5" stroke-width="9" />
+              <!-- Delicate garden park shapes -->
+              <ellipse cx="78" cy="146" rx="46" ry="30" fill="#EFE0D8" fill-opacity="0.65" />
+              <ellipse cx="326" cy="154" rx="48" ry="34" fill="#EFE0D8" fill-opacity="0.58" />
+              <!-- Decorative map compass & contour rings -->
+              <circle cx="200" cy="148" r="68" stroke="#B68C48" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 5" />
+              <circle cx="200" cy="148" r="42" stroke="#C9958B" stroke-opacity="0.34" stroke-width="1" />
+              <!-- Sunlit arched window motif behind pin -->
+              <path d="M168 178 V130 C168 112 182 98 200 98 C218 98 232 112 232 130 V178" stroke="#B68C48" stroke-opacity="0.35" stroke-width="1.2" fill="#FFFDFB" fill-opacity="0.7" />
+              <!-- Gold Location Pin -->
+              <ellipse cx="200" cy="182" rx="18" ry="5.5" fill="#C9958B" fill-opacity="0.32" />
+              <path d="M200 179 C200 179 224 152 224 134 C224 120.7 213.3 110 200 110 C186.7 110 176 120.7 176 134 C176 152 200 179 200 179Z" fill="url(#pinGold)" stroke="#8F6A2E" stroke-width="1.4" />
+              <circle cx="200" cy="133" r="9.5" fill="#FFFDFB" />
+              <circle cx="200" cy="133" r="4" fill="#C9958B" />
+              <!-- Compass rose -->
+              <g transform="translate(346, 46)" opacity="0.75">
+                <circle cx="0" cy="0" r="18" stroke="#B68C48" stroke-width="0.9" fill="#FFFDFB" fill-opacity="0.8" />
+                <path d="M0 -13 L3 -2 L0 13 L-3 -2 Z" fill="#B68C48" />
+                <path d="M-13 0 L-2 -3 L13 0 L-2 3 Z" fill="#C9958B" fill-opacity="0.7" />
+              </g>
+              <defs>
+                <linearGradient id="pinGold" x1="178" y1="112" x2="222" y2="174" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#D7B77E" />
+                  <stop offset="1" stop-color="#A87E3B" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="venue-info">
+            <h3 class="venue-name" id="venue-name"></h3>
+            <p class="venue-address" id="venue-address"></p>
+            <div class="venue-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="btn-directions">
+                Get Directions
+              </a>
+              <button type="button" class="btn-secondary" id="btn-venue-ics">
+                Add to Calendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Gallery -->
+    <section id="gallery" class="section section--blush">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Captured Moments</p>
+          <h2 class="section-title">Our Gallery</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Dress Code -->
+    <section id="dress-code" class="section section--ivory">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">What to Wear</p>
+          <h2 class="section-title">Dress Code</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+        <div class="dress-card reveal">
+          <p class="dress-text" id="dress-code-text"></p>
+          <div class="swatches" aria-label="Suggested palette: ivory, blush rose, champagne gold, dusty mauve, warm bronze">
+            <span class="swatch" style="background:#F7EFE7;" title="Champagne Ivory"></span>
+            <span class="swatch" style="background:#E6C2B9;" title="Soft Blush"></span>
+            <span class="swatch" style="background:#C9958B;" title="Dusty Rose"></span>
+            <span class="swatch" style="background:#C9A461;" title="Antique Gold"></span>
+            <span class="swatch" style="background:#8D5B56;" title="Rosewood"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RSVP + Interactive Wish -->
+    <section id="rsvp" class="section section--blush">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Kindly Reply</p>
+          <h2 class="section-title">RSVP &amp; Wishes</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="rsvp-card reveal">
+          <form id="rsvp-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="guest-name">Your Name *</label>
+              <input class="form-input" type="text" id="guest-name" name="name" required autocomplete="name" placeholder="e.g., Clara &amp; Julian Bennett" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="guest-message">Message (Optional)</label>
+              <textarea class="form-textarea" id="guest-message" name="message" placeholder="Share your warm wishes, attendance note, or dietary preferences..."></textarea>
+            </div>
+            <div class="rsvp-actions">
+              <button type="submit" class="btn-primary" id="btn-rsvp-submit">Send RSVP</button>
+              <button type="button" class="btn-secondary" id="btn-wish">✦ Release a Wish</button>
+            </div>
+            <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing Footer -->
+  <footer>
+    <p class="footer-together">Together with their families</p>
+    <p class="footer-names" id="footer-names"></p>
+    <p class="footer-date" id="footer-date"></p>
+    <div class="divider" aria-hidden="true">
+      <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+        <path d="M12 1L14.6 6.2L20 8L14.6 9.8L12 15L9.4 9.8L4 8L9.4 6.2L12 1Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
+      </svg>
+    </div>
+    <p class="footer-message" id="footer-message"></p>
+    <p class="footer-families" id="footer-families"></p>
+  </footer>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery viewer" aria-hidden="true">
+    <div class="lb-topbar">
+      <span class="lb-counter" id="lb-counter">1 / 1</span>
+      <button type="button" class="lb-btn" id="lb-close" aria-label="Close gallery">✕</button>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <button type="button" class="lb-btn lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure">
+        <img class="lb-img" id="lb-img" src="" alt="" />
+        <figcaption class="lb-caption" id="lb-caption"></figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-nav lb-next" id="lb-next" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <!-- Wish Particles Layer -->
+  <div id="wish-layer" aria-hidden="true"></div>
+
+  <script>
+    /* ==========================================================================
+       CENTRALIZED WEDDING CONFIGURATION
+       Swap client details here in seconds — all sections update automatically.
+       ========================================================================== */
+    const WEDDING_CONFIG = {
+      bride: {
+        name: "Hannah",
+        fullName: "Hannah Claire Sterling",
+        role: "The Bride",
+        bio: "An architectural designer with a weakness for morning espresso, vintage florals, and sunlit courtyards. She fell in love with Alexander's calm warmth on a rainy autumn evening in Paris."
+      },
+      groom: {
+        name: "Alexander",
+        fullName: "Alexander James Laurent",
+        role: "The Groom",
+        bio: "A violinist and restaurateur who believes the finest memories are made around long candlelit tables. From their very first conversation, he knew Hannah was his forever home."
+      },
+      nameOrder: "bride-first", // "bride-first" or "groom-first"
+      blessingLine: "With the Grace of Love & Family",
+      heroSubtitle: "Request the honour of your presence at the celebration of their marriage",
+      weddingDateTime: "2027-06-19T16:30:00+02:00",
+      timeZone: "Europe/Paris",
+      venueName: "Château de Lumière",
+      venueAddress: "14 Allée des Rosiers, 78000 Versailles, France",
+      mapsUrl: "https://maps.google.com/?q=Chateau+de+Versailles+France",
+      dressCode: "Black-Tie Optional & Garden Formal. We invite guests to embrace sunlit romance in floor-length gowns, tailored tuxedos, or refined cocktail attire in champagne, blush, ivory, sage, or warm gold tones.",
+      welcomeMessage: "With joyful hearts, we invite our dearest family and friends to gather beneath crystal chandeliers and blooming garden arches as we exchange our vows. Your love, laughter, and presence mean the world to us as we begin this new chapter together.",
+      footerMessage: "We cannot wait to raise a glass with you and dance beneath the stars.",
+      familiesLine: "The Sterling & Laurent Families",
+      rsvpWhatsApp: "15551234567", // Digits with country code; leave "" if unused
+      rsvpEndpoint: "",            // Optional JSON POST URL (e.g., Formspree / webhook)
+      couplePhotos: {
+        bride: "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=82",
+        groom: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=82"
+      },
+      events: [
+        {
+          name: "Welcome Garden Soirée",
+          date: "Friday, June 18, 2027",
+          time: "6:30 PM – 9:30 PM",
+          startISO: "2027-06-18T18:30:00+02:00",
+          endISO: "2027-06-18T21:30:00+02:00",
+          venue: "The Orangerie Terrace, Château de Lumière",
+          dressNote: "Cocktail Chic in pastel or champagne hues",
+          mapsUrl: "https://maps.google.com/?q=Chateau+de+Versailles+France"
+        },
+        {
+          name: "The Wedding Ceremony",
+          date: "Saturday, June 19, 2027",
+          time: "4:30 PM – 5:30 PM",
+          startISO: "2027-06-19T16:30:00+02:00",
+          endISO: "2027-06-19T17:30:00+02:00",
+          venue: "Grand Sunlit Hall, Château de Lumière",
+          dressNote: "Black-Tie Optional / Garden Formal",
+          mapsUrl: "https://maps.google.com/?q=Chateau+de+Versailles+France"
+        },
+        {
+          name: "Champagne Reception & Dinner",
+          date: "Saturday, June 19, 2027",
+          time: "6:00 PM – Midnight",
+          startISO: "2027-06-19T18:00:00+02:00",
+          endISO: "2027-06-20T00:00:00+02:00",
+          venue: "Crystal Ballroom & Courtyard",
+          dressNote: "Evening Formal — dancing shoes encouraged",
+          mapsUrl: ""
+        },
+        {
+          name: "Farewell Rose Brunch",
+          date: "Sunday, June 20, 2027",
+          time: "11:00 AM – 2:00 PM",
+          startISO: "2027-06-20T11:00:00+02:00",
+          endISO: "2027-06-20T14:00:00+02:00",
+          venue: "The Rose Pavilion",
+          dressNote: "Relaxed Summer Elegance",
+          mapsUrl: ""
+        }
+      ],
+      photos: [
+        {
+          src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=82",
+          caption: "A quiet walk beneath the sunlit colonnade"
+        },
+        {
+          src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=82",
+          caption: "Golden hour portraits in the rose garden"
+        },
+        {
+          src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=82",
+          caption: "Celebration of an unforgettable engagement evening"
+        },
+        {
+          src: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=82",
+          caption: "Promises whispered in the château courtyard"
+        },
+        {
+          src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=82",
+          caption: "Soft blush blooms and champagne afternoon light"
+        },
+        {
+          src: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1200&q=82",
+          caption: "Counting down the days to forever"
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       UTILITIES & SAFE RENDERING
+       ========================================================================== */
+    const HERO_REVEAL_SEC = 4.2; // Exact timestamp when wax-sealed envelope transitions into the sunlit ballroom arch
+    const SESSION_KEY = "wedding_intro_seen_v1";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (!trimmed) return "";
+      try {
+        const parsed = new URL(trimmed, window.location.href);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+      } catch (_) {
+        return "";
+      }
+      return "";
+    }
+
+    function fallbackPhotoDataUri(label) {
+      const safeLabel = String(label || "Photo").replace(/[<>&"']/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#F2E4DC"/><rect x="28" y="28" width="544" height="694" rx="14" fill="none" stroke="#B68C48" stroke-opacity="0.45" stroke-width="2"/><text x="300" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#8F6A2E">${safeLabel}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function getOrderedCouple() {
+      return WEDDING_CONFIG.nameOrder === "groom-first"
+        ? [WEDDING_CONFIG.groom, WEDDING_CONFIG.bride]
+        : [WEDDING_CONFIG.bride, WEDDING_CONFIG.groom];
+    }
+
+    function formatDisplayDate(isoStr, timeZone) {
+      const date = new Date(isoStr);
+      if (Number.isNaN(date.getTime())) return isoStr;
+      try {
+        return new Intl.DateTimeFormat("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          timeZone: timeZone || undefined
+        }).format(date);
+      } catch (_) {
+        return date.toDateString();
+      }
+    }
+
+    /* ==========================================================================
+       POPULATE PAGE FROM WEDDING_CONFIG
+       ========================================================================== */
+    function renderInvitation() {
+      const [first, second] = getOrderedCouple();
+      const coupleTitleText = `${first.name} & ${second.name}`;
+      const formattedDate = formatDisplayDate(WEDDING_CONFIG.weddingDateTime, WEDDING_CONFIG.timeZone);
+
+      document.title = `${coupleTitleText} — Wedding Invitation`;
+
+      // Hero
+      document.getElementById("hero-blessing").textContent = WEDDING_CONFIG.blessingLine;
+      document.getElementById("hero-names").innerHTML =
+        `${esc(first.name)} <span class="amp">&amp;</span> ${esc(second.name)}`;
+      document.getElementById("hero-subtitle").textContent = WEDDING_CONFIG.heroSubtitle;
+      document.getElementById("hero-date").textContent = formattedDate;
+
+      // Welcome
+      document.getElementById("welcome-message").textContent = WEDDING_CONFIG.welcomeMessage;
+
+      // The Couple
+      const coupleGrid = document.getElementById("couple-grid");
+      const coupleEntries = WEDDING_CONFIG.nameOrder === "groom-first"
+        ? [
+            { person: WEDDING_CONFIG.groom, photo: WEDDING_CONFIG.couplePhotos.groom },
+            { person: WEDDING_CONFIG.bride, photo: WEDDING_CONFIG.couplePhotos.bride }
+          ]
+        : [
+            { person: WEDDING_CONFIG.bride, photo: WEDDING_CONFIG.couplePhotos.bride },
+            { person: WEDDING_CONFIG.groom, photo: WEDDING_CONFIG.couplePhotos.groom }
+          ];
+
+      coupleGrid.innerHTML = coupleEntries.map(({ person, photo }) => {
+        const imgSrc = safeUrl(photo) || fallbackPhotoDataUri(person.name);
+        return `
+          <article class="couple-card reveal">
+            <div class="couple-photo-wrap">
+              <img src="${esc(imgSrc)}" alt="${esc(person.fullName || person.name)}" loading="lazy" data-fallback="${esc(person.name)}" />
+            </div>
+            <p class="couple-role">${esc(person.role)}</p>
+            <h3 class="couple-name">${esc(person.fullName || person.name)}</h3>
+            <p class="couple-bio">${esc(person.bio)}</p>
+          </article>
+        `;
+      }).join("");
+
+      // The Celebrations
+      const eventsList = document.getElementById("events-list");
+      eventsList.innerHTML = (WEDDING_CONFIG.events || []).map((ev) => {
+        const mapHref = safeUrl(ev.mapsUrl);
+        return `
+          <article class="tl-item reveal">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="event-card">
+              <div class="event-meta">
+                <span>${esc(ev.date)}</span>
+                <span aria-hidden="true">•</span>
+                <span>${esc(ev.time)}</span>
+              </div>
+              <h3 class="event-title">${esc(ev.name)}</h3>
+              <p class="event-venue">${esc(ev.venue)}</p>
+              ${ev.dressNote ? `<p class="event-dress">Attire: ${esc(ev.dressNote)}</p>` : ""}
+              ${mapHref ? `<a class="event-map-link" href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer">View Map <span aria-hidden="true">→</span></a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Venue
+      document.getElementById("venue-name").textContent = WEDDING_CONFIG.venueName;
+      document.getElementById("venue-address").textContent = WEDDING_CONFIG.venueAddress;
+      const directionsBtn = document.getElementById("btn-directions");
+      const validVenueMap = safeUrl(WEDDING_CONFIG.mapsUrl);
+      if (validVenueMap) {
+        directionsBtn.href = validVenueMap;
+      } else {
+        directionsBtn.hidden = true;
+      }
+
+      // Gallery
+      const galleryGrid = document.getElementById("gallery-grid");
+      galleryGrid.innerHTML = (WEDDING_CONFIG.photos || []).map((photo, index) => {
+        const src = safeUrl(photo.src) || fallbackPhotoDataUri(`Moment ${index + 1}`);
+        const caption = photo.caption || `Wedding gallery photo ${index + 1}`;
+        return `
+          <button type="button" class="gallery-item reveal" data-index="${index}" aria-label="Open photo ${index + 1}: ${esc(caption)}">
+            <div class="gallery-thumb">
+              <img src="${esc(src)}" alt="${esc(caption)}" loading="lazy" data-fallback="${esc(coupleTitleText)}" />
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      // Dress Code
+      document.getElementById("dress-code-text").textContent = WEDDING_CONFIG.dressCode;
+
+      // Footer
+      document.getElementById("footer-names").innerHTML =
+        `${esc(first.name)} <span style="color:var(--gold);font-size:0.8em;">&amp;</span> ${esc(second.name)}`;
+      document.getElementById("footer-date").textContent = formattedDate;
+      document.getElementById("footer-message").textContent = WEDDING_CONFIG.footerMessage;
+      document.getElementById("footer-families").textContent = WEDDING_CONFIG.familiesLine;
+
+      // Attach graceful image error fallbacks
+      document.querySelectorAll("img[data-fallback]").forEach((img) => {
+        img.addEventListener("error", function onErr() {
+          this.removeEventListener("error", onErr);
+          this.src = fallbackPhotoDataUri(this.dataset.fallback);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       ENTRANCE WORKFLOW & VIDEO TIMING CONTROLLER
+       ========================================================================== */
+    function initEntrance() {
+      const intro = document.getElementById("intro");
+      const hero = document.getElementById("hero");
+      const video = document.getElementById("bg-video");
+      const btnOpen = document.getElementById("btn-open");
+      const btnSkip = document.getElementById("btn-skip");
+
+      let heroRevealed = false;
+      let fallbackTimer = null;
+
+      function markSeen() {
+        try {
+          sessionStorage.setItem(SESSION_KEY, "1");
+        } catch (_) {}
+      }
+
+      function revealHero(instant) {
+        if (heroRevealed) return;
+        heroRevealed = true;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        if (instant) {
+          hero.classList.add("is-instant");
+        }
+        hero.classList.add("is-revealed");
+      }
+
+      function dismissIntro() {
+        intro.classList.add("is-hidden");
+        document.body.classList.remove("lock");
+        setTimeout(() => {
+          intro.style.display = "none";
+        }, 780);
+      }
+
+      function jumpToFinalFrame() {
+        const seek = () => {
+          if (Number.isFinite(video.duration) && video.duration > 0.1) {
+            try {
+              video.currentTime = Math.max(0, video.duration - 0.06);
+            } catch (_) {}
+          }
+          video.pause();
+        };
+
+        if (video.readyState >= 1 && Number.isFinite(video.duration)) {
+          seek();
+        } else {
+          video.addEventListener("loadedmetadata", seek, { once: true });
+          video.addEventListener("canplay", seek, { once: true });
+          video.load();
+        }
+      }
+
+      function skipDirectly() {
+        markSeen();
+        intro.style.display = "none";
+        intro.classList.add("is-hidden");
+        document.body.classList.remove("lock");
+        jumpToFinalFrame();
+        revealHero(true);
+      }
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let hasVisited = false;
+      try {
+        hasVisited = sessionStorage.getItem(SESSION_KEY) === "1";
+      } catch (_) {}
+
+      if (prefersReduced || hasVisited) {
+        skipDirectly();
+        return;
+      }
+
+      // Sync hero text reveal to exact video timestamp (4.2s)
+      video.addEventListener("timeupdate", () => {
+        if (!heroRevealed && video.currentTime >= HERO_REVEAL_SEC) {
+          revealHero(false);
+        }
+      });
+
+      // Freeze cleanly on final frame when finished
+      video.addEventListener("ended", () => {
+        video.pause();
+        revealHero(false);
+        markSeen();
+      });
+
+      btnOpen.addEventListener("click", () => {
+        dismissIntro();
+        markSeen();
+
+        try {
+          video.currentTime = 0;
+        } catch (_) {}
+
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // If playback is blocked or fails, reveal hero cleanly
+            revealHero(false);
+          });
+        }
+
+        // Safety net in case network stalls before 4.2s
+        fallbackTimer = setTimeout(() => {
+          revealHero(false);
+        }, (HERO_REVEAL_SEC + 1.2) * 1000);
+      });
+
+      btnSkip.addEventListener("click", () => {
+        markSeen();
+        dismissIntro();
+        jumpToFinalFrame();
+        revealHero(true);
+      });
+    }
+
+    /* ==========================================================================
+       LIVE COUNTDOWN (Pauses when tab is hidden)
+       ========================================================================== */
+    function initCountdown() {
+      const targetTime = new Date(WEDDING_CONFIG.weddingDateTime).getTime();
+      const wrap = document.getElementById("countdown-wrap");
+      const elDays = document.getElementById("cd-days");
+      const elHours = document.getElementById("cd-hours");
+      const elMins = document.getElementById("cd-mins");
+      const elSecs = document.getElementById("cd-secs");
+
+      let intervalId = null;
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function renderCelebration() {
+        stop();
+        const [first, second] = getOrderedCouple();
+        wrap.innerHTML = `
+          <div class="cd-celebration">
+            <p class="cd-celebration-title">Today Is the Day</p>
+            <p>The celebration of ${esc(first.name)} &amp; ${esc(second.name)} has begun. Raise a glass with us!</p>
+          </div>
+        `;
+      }
+
+      function update() {
+        if (Number.isNaN(targetTime)) return;
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          renderCelebration();
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+
+        elDays.textContent = String(days);
+        elHours.textContent = pad(hours);
+        elMins.textContent = pad(mins);
+        elSecs.textContent = pad(secs);
+      }
+
+      function start() {
+        if (intervalId !== null) return;
+        update();
+        if (targetTime - Date.now() > 0) {
+          intervalId = setInterval(update, 1000);
+        }
+      }
+
+      function stop() {
+        if (intervalId !== null) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stop();
+        } else {
+          start();
+        }
+      });
+
+      start();
+    }
+
+    /* ==========================================================================
+       SCROLL REVEALS & TIMELINE LINE ANIMATION
+       ========================================================================== */
+    function initScrollEffects() {
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("in-view"));
+      }
+
+      // Smoothly draw timeline vertical line on scroll
+      const timeline = document.getElementById("timeline");
+      const tlFill = document.getElementById("tl-fill");
+      if (!timeline || !tlFill) return;
+
+      let ticking = false;
+      function updateTimeline() {
+        ticking = false;
+        const rect = timeline.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const startY = vh * 0.78;
+        const progress = (startY - rect.top) / Math.max(rect.height, 1);
+        const clamped = Math.max(0, Math.min(1, progress));
+        tlFill.style.transform = `scaleY(${clamped.toFixed(4)})`;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateTimeline);
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      updateTimeline();
+    }
+
+    /* ==========================================================================
+       ICS CALENDAR FILE GENERATOR (Downloads all wedding events)
+       ========================================================================== */
+    function icsEscape(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
+    }
+
+    function toIcsUtc(isoStr, fallbackOffsetHours) {
+      let dt = new Date(isoStr);
+      if (Number.isNaN(dt.getTime())) {
+        dt = new Date(WEDDING_CONFIG.weddingDateTime);
+        if (fallbackOffsetHours) {
+          dt = new Date(dt.getTime() + fallbackOffsetHours * 3600000);
+        }
+      }
+      const y = dt.getUTCFullYear();
+      const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(dt.getUTCDate()).padStart(2, "0");
+      const hh = String(dt.getUTCHours()).padStart(2, "0");
+      const mm = String(dt.getUTCMinutes()).padStart(2, "0");
+      const ss = String(dt.getUTCSeconds()).padStart(2, "0");
+      return `${y}${m}${d}T${hh}${mm}${ss}Z`;
+    }
+
+    function downloadWeddingICS() {
+      const [first, second] = getOrderedCouple();
+      const coupleLabel = `${first.name} & ${second.name}`;
+      const stamp = toIcsUtc(new Date().toISOString(), 0);
+      const events = (WEDDING_CONFIG.events && WEDDING_CONFIG.events.length)
+        ? WEDDING_CONFIG.events
+        : [{
+            name: `${coupleLabel} Wedding`,
+            startISO: WEDDING_CONFIG.weddingDateTime,
+            endISO: new Date(new Date(WEDDING_CONFIG.weddingDateTime).getTime() + 4 * 3600000).toISOString(),
+            venue: `${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}`,
+            dressNote: WEDDING_CONFIG.dressCode
+          }];
+
+      const vevents = events.map((ev, idx) => {
+        const dtStart = toIcsUtc(ev.startISO || WEDDING_CONFIG.weddingDateTime, 0);
+        const dtEnd = toIcsUtc(ev.endISO || ev.startISO || WEDDING_CONFIG.weddingDateTime, 3);
+        const location = ev.venue
+          ? `${ev.venue}${WEDDING_CONFIG.venueAddress ? " — " + WEDDING_CONFIG.venueAddress : ""}`
+          : `${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}`;
+        const descParts = [
+          `${coupleLabel} Wedding Celebration`,
+          ev.dressNote ? `Dress Note: ${ev.dressNote}` : ""
+        ].filter(Boolean);
+
+        return [
+          "BEGIN:VEVENT",
+          `UID:wedding-${idx + 1}-${Date.now()}@invitation.local`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${dtStart}`,
+          `DTEND:${dtEnd}`,
+          `SUMMARY:${icsEscape(`${coupleLabel} — ${ev.name}`)}`,
+          `LOCATION:${icsEscape(location)}`,
+          `DESCRIPTION:${icsEscape(descParts.join("\n"))}`,
+          "END:VEVENT"
+        ].join("\r\n");
+      });
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Luxury Wedding Invitation//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        ...vevents,
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${first.name.toLowerCase()}-${second.name.toLowerCase()}-wedding.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE LIGHTBOX (Counter, Keyboard Nav, Focus Trap, Touch Swipe)
+       ========================================================================== */
+    function initLightbox() {
+      const photos = WEDDING_CONFIG.photos || [];
+      const grid = document.getElementById("gallery-grid");
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbCaption = document.getElementById("lb-caption");
+      const lbCounter = document.getElementById("lb-counter");
+      const lbClose = document.getElementById("lb-close");
+      const lbPrev = document.getElementById("lb-prev");
+      const lbNext = document.getElementById("lb-next");
+      const lbStage = document.getElementById("lb-stage");
+
+      if (!photos.length) return;
+
+      let currentIndex = 0;
+      let lastTrigger = null;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      const focusables = [lbClose, lbPrev, lbNext];
+
+      function renderSlide(idx) {
+        currentIndex = (idx + photos.length) % photos.length;
+        const item = photos[currentIndex];
+        lbImg.src = safeUrl(item.src) || fallbackPhotoDataUri(`Photo ${currentIndex + 1}`);
+        lbImg.alt = item.caption || `Gallery photo ${currentIndex + 1}`;
+        lbCaption.textContent = item.caption || "";
+        lbCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
+      }
+
+      function openLightbox(idx, triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
+        renderSlide(idx);
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
+
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".gallery-item");
+        if (!btn) return;
+        const idx = Number(btn.dataset.index) || 0;
+        openLightbox(idx, btn);
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", () => renderSlide(currentIndex - 1));
+      lbNext.addEventListener("click", () => renderSlide(currentIndex + 1));
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox || e.target === lbStage) {
+          closeLightbox();
+        }
+      });
+
+      // Keyboard navigation & strict Tab focus trap
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          renderSlide(currentIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          renderSlide(currentIndex + 1);
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          const currentPos = focusables.indexOf(document.activeElement);
+          const nextPos = e.shiftKey
+            ? (currentPos <= 0 ? focusables.length - 1 : currentPos - 1)
+            : (currentPos + 1) % focusables.length;
+          focusables[nextPos].focus();
+        }
+      });
+
+      // Mobile touch-swipe support
+      lightbox.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      lightbox.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx > 0) {
+            renderSlide(currentIndex - 1);
+          } else {
+            renderSlide(currentIndex + 1);
+          }
+        }
+      }, { passive: true });
+    }
+
+    /* ==========================================================================
+       RSVP FORM (JSON POST + WhatsApp) & THEME-MATCHED WISH PARTICLES
+       ========================================================================== */
+    function initRsvpAndWishes() {
+      const form = document.getElementById("rsvp-form");
+      const nameInput = document.getElementById("guest-name");
+      const msgInput = document.getElementById("guest-message");
+      const submitBtn = document.getElementById("btn-rsvp-submit");
+      const wishBtn = document.getElementById("btn-wish");
+      const statusEl = document.getElementById("rsvp-status");
+      const wishLayer = document.getElementById("wish-layer");
+
+      function setStatus(text, isError) {
+        statusEl.textContent = text;
+        statusEl.classList.toggle("is-error", Boolean(isError));
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const guestName = nameInput.value.trim();
+        const guestMessage = msgInput.value.trim();
+
+        if (!guestName) {
+          setStatus("Please enter your name so we know who is celebrating with us.", true);
+          nameInput.focus();
+          return;
+        }
+
+        const endpoint = safeUrl(WEDDING_CONFIG.rsvpEndpoint);
+        const waDigits = String(WEDDING_CONFIG.rsvpWhatsApp || "").replace(/\D/g, "");
+        const [first, second] = getOrderedCouple();
+
+        if (endpoint) {
+          submitBtn.disabled = true;
+          setStatus("Sending your RSVP...", false);
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify({
+                name: guestName,
+                message: guestMessage,
+                couple: `${first.name} & ${second.name}`,
+                submittedAt: new Date().toISOString()
+              })
+            });
+            if (!res.ok) throw new Error("Request failed");
+            setStatus(`Thank you, ${guestName}! Your RSVP has been lovingly received.`, false);
+            form.reset();
+            spawnWishParticles(14);
+          } catch (_) {
+            setStatus("We could not reach the RSVP server right now. Please try again shortly.", true);
+          } finally {
+            submitBtn.disabled = false;
+          }
+          return;
+        }
+
+        if (waDigits) {
+          const lines = [
+            `Hello ${first.name} & ${second.name}!`,
+            `RSVP from: ${guestName}`,
+            guestMessage ? `Message: ${guestMessage}` : "Warmest congratulations — excited to celebrate with you!"
+          ];
+          const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+          setStatus(`Thank you, ${guestName}! Opening WhatsApp to send your RSVP.`, false);
+          spawnWishParticles(14);
+          return;
+        }
+
+        setStatus(`Thank you, ${guestName}! Your warm response has been noted.`, false);
+        form.reset();
+        spawnWishParticles(14);
+      });
+
+      // Theme-matched Blush Rose Petals & Antique Gold Sparkles
+      function createParticleSvg(kind) {
+        if (kind === "petal") {
+          const shades = ["#DFB4AA", "#C9958B", "#EBD0C8", "#D7A49A"];
+          const fill = shades[Math.floor(Math.random() * shades.length)];
+          return `<svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M10 1C15 5 19 11 17 17C15 22 10 23 10 23C10 23 5 22 3 17C1 11 5 5 10 1Z" fill="${fill}" fill-opacity="0.86"/></svg>`;
+        }
+        const golds = ["#D9BA80", "#C59A51", "#E8D2A4", "#B68C48"];
+        const fill = golds[Math.floor(Math.random() * golds.length)];
+        return `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.7 6.3L16 8L9.7 9.7L8 16L6.3 9.7L0 8L6.3 6.3L8 0Z" fill="${fill}" fill-opacity="0.92"/></svg>`;
+      }
+
+      function spawnWishParticles(count) {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "wish-particle";
+          const isPetal = Math.random() > 0.44;
+          el.innerHTML = createParticleSvg(isPetal ? "petal" : "sparkle");
+          const left = 6 + Math.random() * 88;
+          const dur = 3.4 + Math.random() * 2.4;
+          const drift = (Math.random() - 0.5) * 140;
+          const rot = (Math.random() - 0.5) * 420;
+          const delay = Math.random() * 0.65;
+
+          el.style.left = `${left}vw`;
+          el.style.setProperty("--dur", `${dur.toFixed(2)}s`);
+          el.style.setProperty("--drift", `${drift.toFixed(0)}px`);
+          el.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
+          el.style.animationDelay = `${delay.toFixed(2)}s`;
+
+          wishLayer.appendChild(el);
+          setTimeout(() => {
+            el.remove();
+          }, (dur + delay + 0.25) * 1000);
+        }
+      }
+
+      wishBtn.addEventListener("click", () => {
+        spawnWishParticles(22);
+        const guestName = nameInput.value.trim();
+        setStatus(
+          guestName
+            ? `✦ ${guestName}'s wish drifts upward among golden sparkles & rose petals.`
+            : "✦ Your wish floats gently into the evening air.",
+          false
+        );
+      });
+    }
+
+    /* ==========================================================================
+       BOOTSTRAP
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderInvitation();
+      initEntrance();
+      initCountdown();
+      initScrollEffects();
+      initLightbox();
+      initRsvpAndWishes();
+
+      document.getElementById("btn-hero-ics").addEventListener("click", downloadWeddingICS);
+      document.getElementById("btn-venue-ics").addEventListener("click", downloadWeddingICS);
+    });
+  </script>
+</body>
+</html>
